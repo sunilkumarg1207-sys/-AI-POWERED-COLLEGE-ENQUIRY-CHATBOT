@@ -1,0 +1,55 @@
+<!-- Floating chat launcher button -->
+<button type="button" id="chatLauncher" class="chat-launcher" aria-label="Open College Assistant chat" aria-expanded="false" aria-controls="chatPanel">
+  <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+</button>
+
+<!-- Floating chat panel (380x600px on desktop, full screen below 576px) -->
+<section id="chatPanel" class="chat-panel d-none" aria-label="College Enquiry Assistant" data-standalone="false">
+  <div class="chat-header">
+    <div class="d-flex align-items-center gap-2">
+      <div class="chat-avatar" aria-hidden="true"><i class="bi bi-robot"></i></div>
+      <div>
+        <div class="fw-semibold lh-1">College Assistant</div>
+        <small class="opacity-75" style="font-size: 0.72rem;">EN / தமிழ் • Sample Data</small>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-1">
+      <div class="btn-group lang-toggle" role="group" aria-label="Language selector">
+        <button type="button" class="btn btn-sm btn-light text-primary" id="langEnBtn" data-lang="en">EN</button>
+        <button type="button" class="btn btn-sm btn-outline-light" id="langTaBtn" data-lang="ta">தமிழ்</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline-light" id="clearChatBtn" title="Clear chat" aria-label="Clear chat">
+        <i class="bi bi-trash3"></i>
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-light" id="closeChatBtn" title="Close chat" aria-label="Close chat">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="chatMessages" class="chat-messages" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="chat-chips" aria-label="Quick questions">
+    <button type="button" class="chat-chip" data-q="How do I apply for admission?">Admissions</button>
+    <button type="button" class="chat-chip" data-q="What is the annual fee for B.E. CSE?">Fees</button>
+    <button type="button" class="chat-chip" data-q="Which courses are offered?">Courses</button>
+    <button type="button" class="chat-chip" data-q="Is hostel accommodation available?">Hostel</button>
+    <button type="button" class="chat-chip" data-q="Does the college provide bus transport?">Transport</button>
+    <button type="button" class="chat-chip" data-q="How are the campus placements?">Placements</button>
+  </div>
+
+  <form id="chatForm" class="chat-input-area">
+    <div class="input-group">
+      <label for="chatInput" class="visually-hidden">Type your question</label>
+      <textarea id="chatInput" class="form-control" rows="1" maxlength="500" placeholder="Type your question... (max 500 chars)" style="resize: none;"></textarea>
+      <button type="submit" id="chatSendBtn" class="btn btn-primary" aria-label="Send message">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </div>
+  </form>
+
+  <div class="chat-footer-actions">
+    <a href="{{ url_for('public.index') }}#enquiry" class="text-decoration-none text-primary fw-medium">Contact college</a>
+    <button type="button" id="reportUnansweredBtn" class="btn btn-link btn-sm p-0 text-muted text-decoration-none">Report unanswered question</button>
+  </div>
+</section>

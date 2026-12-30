@@ -1,0 +1,67 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Unanswered Questions — Admin{% endblock %}
+
+{% block content %}
+<h1 class="h4 fw-bold mb-3">Unanswered Questions</h1>
+<div class="college-card p-3 table-responsive">
+  {% if items %}
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Question</th><th>Lang</th><th>Source</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td class="fw-medium">{{ item.question }}</td>
+        <td><span class="badge bg-light text-dark border">{{ item.language|upper }}</span></td>
+        <td class="small">{{ item.source }}</td>
+        <td><span class="badge bg-{{ 'success' if item.status == 'Converted' else ('secondary' if item.status == 'Dismissed' else 'danger') }}">{{ item.status }}</span></td>
+        <td class="text-end text-nowrap">
+          {% if item.status == 'Open' %}
+          <button type="button" class="btn btn-sm btn-primary me-1" data-bs-toggle="modal" data-bs-target="#convertModal{{ item.id }}">Convert to FAQ</button>
+          <form method="post" action="{{ url_for('admin.dismiss_unanswered', item_id=item.id) }}" class="d-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Dismiss</button>
+          </form>
+
+          <div class="modal fade text-start" id="convertModal{{ item.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+              <form method="post" action="{{ url_for('admin.convert_unanswered', item_id=item.id) }}" class="modal-content">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="modal-header">
+                  <h2 class="modal-title h6 fw-bold">Convert to FAQ</h2>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="mb-2">
+                    <label class="form-label">Category</label>
+                    <input type="text" name="category" class="form-control" value="General" required>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">Question</label>
+                    <input type="text" name="question" class="form-control" value="{{ item.question }}" required>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">Answer</label>
+                    <textarea name="answer" class="form-control" rows="3" required></textarea>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">Keywords</label>
+                    <input type="text" name="keywords" class="form-control" placeholder="e.g. exam dates schedule">
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="submit" class="btn btn-primary">Create FAQ</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted text-center py-4 mb-0">No unanswered questions logged yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

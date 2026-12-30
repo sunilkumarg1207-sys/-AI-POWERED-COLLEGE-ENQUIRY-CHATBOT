@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% block title %}Sample College of Engineering — AI Enquiry Portal{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge bg-warning text-dark mb-3">Sample Data • Bilingual EN | தமிழ் Assistant</span>
+        <h1 class="display-5 fw-bold mb-3">Instant Answers for Students &amp; Parents</h1>
+        <p class="lead hero-subtitle mb-4">
+          Explore admissions, courses, fees, scholarships, hostel facilities, transport routes, and placements at <strong>{{ info.get('college_name', 'Sample College of Engineering') }}</strong>.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <button type="button" class="btn btn-light btn-lg text-primary fw-semibold px-4" onclick="window.openChatPanel && window.openChatPanel()">
+            <i class="bi bi-chat-dots-fill me-2" aria-hidden="true"></i> Start Chat
+          </button>
+          <a href="#enquiry" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-envelope-fill me-2" aria-hidden="true"></i> Contact College
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="bg-white text-dark p-4 rounded-3 shadow">
+          <h2 class="h6 fw-bold text-primary mb-2"><i class="bi bi-info-circle-fill me-1"></i> Quick Sample Info</h2>
+          <p class="small mb-2"><strong>Admission Window:</strong> {{ info.get('admission_dates', 'See office') }}</p>
+          <p class="small mb-2"><strong>Office Hours:</strong> {{ info.get('office_hours', 'Mon–Sat, 9:00 AM–4:30 PM') }}</p>
+          <p class="small mb-0"><strong>Phone:</strong> {{ info.get('phone', '+91-000-000-0000') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Topic Cards Row 1 -->
+<section id="admissions" class="py-5">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-4">Key College Information</h2>
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-file-earmark-check"></i></div>
+          <h3 class="h6 fw-bold">Admissions</h3>
+          <p class="small text-muted mb-3">Eligibility, required certificates, and application deadlines.</p>
+          <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.askQuickQuestion && window.askQuickQuestion('How do I apply for admission?')">Ask about Admissions</button>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-book"></i></div>
+          <h3 class="h6 fw-bold">Courses</h3>
+          <p class="small text-muted mb-3">{{ courses|length }} UG &amp; PG engineering programs with intake details.</p>
+          <a href="#courses" class="btn btn-sm btn-outline-primary">View Courses</a>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-currency-rupee"></i></div>
+          <h3 class="h6 fw-bold">Fees</h3>
+          <p class="small text-muted mb-3">Tuition, exam, and annual fee breakdowns (Sample Data).</p>
+          <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.askQuickQuestion && window.askQuickQuestion('What is the annual fee for B.E. CSE?')">Check CSE Fee</button>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-award"></i></div>
+          <h3 class="h6 fw-bold">Scholarships</h3>
+          <p class="small text-muted mb-3">{{ scholarships|length }} sample merit, first graduate, and sports grants.</p>
+          <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.askQuickQuestion && window.askQuickQuestion('What scholarships are available?')">Explore Scholarships</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Topic Cards Row 2 -->
+    <div class="row g-3">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-house-door"></i></div>
+          <h3 class="h6 fw-bold">Hostel</h3>
+          <p class="small text-muted mb-3">Separate Boys &amp; Girls hostels with Wi-Fi and mess facilities.</p>
+          <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.askQuickQuestion && window.askQuickQuestion('What is the hostel fee and facilities?')">Hostel Details</button>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-bus-front"></i></div>
+          <h3 class="h6 fw-bold">Transport</h3>
+          <p class="small text-muted mb-3">{{ routes|length }} college bus routes covering major city stops.</p>
+          <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.askQuickQuestion && window.askQuickQuestion('Does the college provide bus transport?')">Bus Routes</button>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-briefcase"></i></div>
+          <h3 class="h6 fw-bold">Placements</h3>
+          <p class="small text-muted mb-3">Department-wise placement percentages, packages, and recruiters.</p>
+          <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.askQuickQuestion && window.askQuickQuestion('How are the campus placements?')">Placement Stats</button>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="college-card p-4 h-100">
+          <div class="icon-badge mb-3"><i class="bi bi-telephone"></i></div>
+          <h3 class="h6 fw-bold">Contact</h3>
+          <p class="small text-muted mb-3">Reach the Admissions Office or submit an enquiry form.</p>
+          <a href="#enquiry" class="btn btn-sm btn-outline-primary">Send Enquiry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Departments & Courses -->
+<section id="courses" class="py-5 band-light">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-2">Departments &amp; Courses (Sample Data)</h2>
+    <p class="text-muted mb-4">Browse our fictional academic departments, programs, intake, and annual fees.</p>
+    <div class="row g-3 mb-4">
+      {% for dept in departments %}
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="college-card p-3 h-100">
+          <span class="badge bg-primary mb-2">{{ dept.code }}</span>
+          <h3 class="h6 fw-bold">{{ dept.name }}</h3>
+          <p class="small text-muted mb-1">{{ dept.description }}</p>
+          <p class="small mb-0"><strong>HOD:</strong> {{ dept.hod_name }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="college-card p-3 table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Level</th>
+            <th>Duration</th>
+            <th>Intake</th>
+            <th>Annual Fee (INR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in courses %}
+          <tr>
+            <td class="fw-semibold">{{ c.name }}</td>
+            <td><span class="badge bg-light text-dark border">{{ c.degree_level }}</span></td>
+            <td class="tabular-nums">{{ c.duration_years }} yrs</td>
+            <td class="tabular-nums">{{ c.intake }}</td>
+            <td class="tabular-nums">
+              {% if c.total_fee is not none %}
+                INR {{ "{:,.0f}".format(c.total_fee) }}
+              {% else %}
+                Contact office
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Accordion with Search -->
+<section id="faq" class="py-5">
+  <div class="container">
+    <div class="row align-items-center mb-3 g-2">
+      <div class="col-md-6">
+        <h2 class="h4 fw-bold mb-0">Frequently Asked Questions</h2>
+      </div>
+      <div class="col-md-6">
+        <label for="faqSearch" class="visually-hidden">Search courses and FAQs</label>
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-search" aria-hidden="true"></i></span>
+          <input type="search" id="faqSearch" class="form-control" placeholder="Search FAQs (e.g. fee, hostel, scholarship)...">
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="faqAccordion">
+      {% for faq in faqs %}
+      <div class="accordion-item faq-item" data-search="{{ (faq.category ~ ' ' ~ faq.question ~ ' ' ~ faq.answer)|lower }}">
+        <h3 class="accordion-header" id="heading{{ faq.id }}">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ faq.id }}" aria-expanded="false" aria-controls="collapse{{ faq.id }}">
+            <span class="badge bg-primary-subtle text-primary me-2">{{ faq.category }}</span>
+            {{ faq.question }}
+          </button>
+        </h3>
+        <div id="collapse{{ faq.id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ faq.id }}" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            {{ faq.answer }}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p id="faqEmpty" class="text-muted text-center py-3 d-none">No matching FAQs found. Try asking our chatbot!</p>
+  </div>
+</section>
+
+<!-- Contact / Enquiry Form -->
+<section id="enquiry" class="py-5 band-light">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <h2 class="h4 fw-bold mb-3">Contact the College Office</h2>
+        <p class="text-muted">Didn't find your answer? Submit an enquiry and our team will respond. (Sample contact information.)</p>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill text-primary me-2"></i>{{ info.get('address', '') }}</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill text-primary me-2"></i>{{ info.get('phone', '') }}</li>
+          <li class="mb-2"><i class="bi bi-envelope-fill text-primary me-2"></i>{{ info.get('admissions_email', '') }}</li>
+          <li class="mb-2"><i class="bi bi-clock-fill text-primary me-2"></i>{{ info.get('office_hours', '') }}</li>
+        </ul>
+      </div>
+      <div class="col-lg-7">
+        <form action="{{ url_for('public.submit_enquiry') }}" method="post" class="college-card p-4">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <h3 class="h5 fw-bold mb-3">Send an Enquiry</h3>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="enqName" class="form-label">Full Name *</label>
+              <input type="text" class="form-control" id="enqName" name="name" required maxlength="100">
+            </div>
+            <div class="col-md-6">
+              <label for="enqContact" class="form-label">Email or Phone *</label>
+              <input type="text" class="form-control" id="enqContact" name="contact" required maxlength="120">
+            </div>
+            <div class="col-12">
+              <label for="enqSubject" class="form-label">Subject *</label>
+              <input type="text" class="form-control" id="enqSubject" name="subject" required maxlength="150">
+            </div>
+            <div class="col-12">
+              <label for="enqMessage" class="form-label">Message *</label>
+              <textarea class="form-control" id="enqMessage" name="message" rows="3" required maxlength="1500"></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary px-4">
+                <i class="bi bi-send-fill me-1" aria-hidden="true"></i> Send Enquiry
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating Chat Widget -->
+{% include "partials/chat_widget.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script>
+  // Simple instant FAQ filter
+  const faqSearch = document.getElementById('faqSearch');
+  if (faqSearch) {
+    faqSearch.addEventListener('input', () => {
+      const q = faqSearch.value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.faq-item').forEach((item) => {
+        const match = !q || item.dataset.search.includes(q);
+        item.classList.toggle('d-none', !match);
+        if (match) visible++;
+      });
+      document.getElementById('faqEmpty').classList.toggle('d-none', visible > 0);
+    });
+  }
+</script>
+{% endblock %}

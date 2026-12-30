@@ -1,0 +1,118 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Manage {{ cfg.title }} — Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 fw-bold mb-0">{{ cfg.title }}</h1>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editModal" onclick="openAddModal()">
+    <i class="bi bi-plus-lg me-1"></i> Add {{ cfg.title }}
+  </button>
+</div>
+
+<div class="college-card p-3 table-responsive">
+  {% if rows %}
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        {% for col in cfg.columns %}<th>{{ col|replace('_', ' ')|title }}</th>{% endfor %}
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        {% for col in cfg.columns %}
+        <td class="small">
+          {% if col == 'course_id' %}
+            {{ course_map.get(r[col], r[col]) }}
+          {% else %}
+            {{ r[col] }}
+          {% endif %}
+        </td>
+        {% endfor %}
+        <td class="text-end text-nowrap">
+          <button type="button" class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#editModal" data-row='{{ r|tojson }}' onclick="openEditModal(this)">
+            Edit
+          </button>
+          <form method="post" action="{{ url_for('admin.manage_delete', entity=entity, record_id=r.id) }}" class="d-inline" onsubmit="return confirm('Delete this record?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted text-center py-4 mb-0">No records found. Click Add to create one.</p>
+  {% endif %}
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <form method="post" action="{{ url_for('admin.manage_save', entity=entity) }}" class="modal-content">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="id" id="modalId">
+      <div class="modal-header">
+        <h2 class="modal-title h5 fw-bold" id="modalTitle">Add {{ cfg.title }}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          {% for field_name, label, ftype, required in cfg.fields %}
+          <div class="col-12">
+            <label for="f_{{ field_name }}" class="form-label">{{ label }}{% if required %} *{% endif %}</label>
+            {% if ftype == 'textarea' %}
+              <textarea id="f_{{ field_name }}" name="{{ field_name }}" class="form-control" rows="3" {% if required %}required{% endif %}></textarea>
+            {% elif ftype == 'select_dept' %}
+              <select id="f_{{ field_name }}" name="{{ field_name }}" class="form-select" {% if required %}required{% endif %}>
+                <option value="">-- Select Department --</option>
+                {% for d in departments %}<option value="{{ d.id }}">{{ d.name }} ({{ d.code }})</option>{% endfor %}
+              </select>
+            {% elif ftype == 'select_course' %}
+              <select id="f_{{ field_name }}" name="{{ field_name }}" class="form-select" {% if required %}required{% endif %}>
+                <option value="">-- Select Course --</option>
+                {% for c in courses %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+              </select>
+            {% elif ftype == 'select_level' %}
+              <select id="f_{{ field_name }}" name="{{ field_name }}" class="form-select" {% if required %}required{% endif %}>
+                <option value="UG">UG</option>
+                <option value="PG">PG</option>
+                <option value="Diploma">Diploma</option>
+              </select>
+            {% elif ftype == 'number' %}
+              <input type="number" step="any" id="f_{{ field_name }}" name="{{ field_name }}" class="form-control" {% if required %}required{% endif %}>
+            {% else %}
+              <input type="text" id="f_{{ field_name }}" name="{{ field_name }}" class="form-control" {% if required %}required{% endif %}>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function openAddModal() {
+    document.getElementById('modalTitle').textContent = 'Add {{ cfg.title }}';
+    document.getElementById('modalId').value = '';
+    {% for field_name, label, ftype, required in cfg.fields %}
+      document.getElementById('f_{{ field_name }}').value = '';
+    {% endfor %}
+  }
+  function openEditModal(btn) {
+    const row = JSON.parse(btn.dataset.row);
+    document.getElementById('modalTitle').textContent = 'Edit {{ cfg.title }}';
+    document.getElementById('modalId').value = row.id || '';
+    {% for field_name, label, ftype, required in cfg.fields %}
+      document.getElementById('f_{{ field_name }}').value = row['{{ field_name }}'] ?? '';
+    {% endfor %}
+  }
+</script>
+{% endblock %}
